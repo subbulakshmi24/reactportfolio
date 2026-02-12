@@ -1,38 +1,170 @@
-.App {
-  text-align: center;
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0B1E26; /* Dark Slate */
+  color: #E0F7FA; /* Soft white text */
+  margin: 0;
+  padding: 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Links */
+a {
+  text-decoration: none;
+  transition: all 0.3s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* =======================
+   Navbar
+======================= */
+.navbar {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 15px 30px;
+  background: rgba(11,30,38,0.8); /* Glass effect */
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.5);
 }
 
-.App-link {
-  color: #61dafb;
+.nav-links {
+  display: flex;
+  gap: 20px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.nav-links a {
+  color: #E0F7FA;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #1ABC9C; /* Teal */
+  text-shadow: 0 0 8px #1ABC9C;
+  transform: translateY(-2px);
+}
+
+.menu-icon {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #1ABC9C;
+}
+
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
   }
-  to {
-    transform: rotate(360deg);
+
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: rgba(11,30,38,0.9);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    width: 200px;
+    padding: 20px;
+    display: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+  }
+
+  .nav-links.active {
+    display: flex;
   }
 }
+
+/* =======================
+   Hero Section
+======================= */
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #0B1E26, #1ABC9C);
+  border-radius: 20px;
+  margin: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  animation: float 8s ease-in-out infinite;
+}
+
+.hero h1 {
+  font-size: 48px;
+  color: #E0F7FA;
+  text-shadow: 2px 2px 12px rgba(0,0,0,0.5);
+  margin-bottom: 10px;
+}
+
+.hero h2 {
+  font-size: 24px;
+  color: #1ABC9C;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #B2DFDB;
+}
+
+.github-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #1ABC9C, #00FFC3);
+  color: #0B1E26;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 20px rgba(0,255,195,0.5);
+}
+
+.github-btn:hover {
+  transform: scale(1.05) translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0,255,195,0.7);
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+/* Hero Buttons */
+.resume-btn,
+ {
+   display: inline-block;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #1ABC9C, #00FFC3);
+  color: #0B1E26;
+  border-radius: 12px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 20px rgba(0,255,195,0.5);
+}
+/* Resume Button - Teal Gradient */
+.resume-btn {
+  background: linear-gradient(90deg, #1ABC9C, #00FFC3);
+  color: #0B1E26;
+   display: inline-block;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #1ABC9C, #00FFC3);
+  color: #0B1E26;
+  border-radius: 12px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 20px rgba(0,255,195,0.5);
+}
+
+
+.resume-btn:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,255,195,0.7);
+}
+
+

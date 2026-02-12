@@ -1,0 +1,120 @@
+
+.contact-section {
+  padding: 80px 10%;
+  background: #0B1E26;
+  color: #E0F7FA;
+}
+
+.contact-container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.contact-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  background: rgba(11,30,38,0.6);
+  backdrop-filter: blur(10px);
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  animation: float 6s ease-in-out infinite;
+}
+
+.contact-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.05);
+  color: #E0F7FA;
+  transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  background: rgba(26,188,156,0.2);
+  box-shadow: 0 0 10px #1ABC9C;
+}
+
+.contact-form button {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg, #1ABC9C, #00FFC3);
+  color: #0B1E26;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0,255,195,0.7);
+}
+
+/* Contact Info */
+.contact-info h3 {
+  color: #1ABC9C;
+  margin-bottom: 15px;
+}
+
+.contact-info p {
+  color: #B2DFDB;
+  margin-bottom: 10px;
+}
+
+.social-links a {
+  display: inline-block;
+  margin-right: 10px;
+  color: #1ABC9C;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  color: #00FFC3;
+  text-shadow: 0 0 8px #00FFC3;
+}
+
+/* =======================
+   Responsive Sections
+======================= */
+@media (max-width: 900px) {
+  .about-wrapper,
+  .contact-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-image img,
+  .contact-form,
+  .project-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-section,
+  .about-section,
+  .contact-section {
+    padding: 60px 5%;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+
+  .project-card p,
+  .about-content p {
+    font-size: 14px;
+  }
+}

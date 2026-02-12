@@ -1,0 +1,96 @@
+
+.about-section {
+  padding: 100px 10%;
+  background: #0B1E26;
+  color: #E0F7FA;
+}
+
+.about-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.about-image img {
+  width: 320px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  animation: float 6s ease-in-out infinite;
+}
+
+.about-image img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 25px 50px rgba(26, 188, 156, 0.7);
+}
+
+.about-content {
+  flex: 1;
+  background: rgba(11,30,38,0.6);
+  backdrop-filter: blur(10px);
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  animation: float 7s ease-in-out infinite;
+}
+
+.about-content h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #1ABC9C;
+  text-shadow: 1px 1px 8px rgba(0,0,0,0.4);
+}
+
+.about-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  color: #B2DFDB;
+}
+
+.about-content span {
+  color: #00FFC3;
+  font-weight: bold;
+}
+
+/* Skills */
+.skill {
+  margin-bottom: 20px;
+}
+
+.skill span {
+  font-size: 14px;
+}
+
+.progress {
+  background: rgba(11,30,38,0.3);
+  height: 8px;
+  border-radius: 10px;
+  margin-top: 5px;
+}
+
+.progress-bar {
+  height: 8px;
+  border-radius: 10px;
+  transition: width 1s ease;
+}
+
+/* Skill Levels */
+.html { width: 90%; background: linear-gradient(90deg, #1ABC9C, #00FFC3); }
+.js { width: 80%; background: linear-gradient(90deg, #1ABC9C, #00FFC3); }
+.react { width: 75%; background: linear-gradient(90deg, #1ABC9C, #00FFC3); }
+.mongo { width: 70%; background: linear-gradient(90deg, #1ABC9C, #00FFC3); }
+
+/* Responsive About */
+@media (max-width: 900px) {
+  .about-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-image img {
+    width: 250px;
+  }
+}

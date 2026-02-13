@@ -2,25 +2,49 @@ import React, { useState } from "react";
 import "./Contact.css";
 
 function Contact() {
-  // State to track form inputs
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
   });
 
-  // Update state on input change
+  const [status, setStatus] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
-  // Handle form submission
-  const handleSubmit = (e) => {
-    e.preventDefault(); // Prevent page reload
-    alert("Message Sent Successfully!");
-    // Clear the form
-    setFormData({ name: "", email: "", message: "" });
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setStatus("");
+
+    try {
+      const response = await fetch(
+        "https://formspree.io/f/maqdedvw", // 🔥 Replace this
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(formData),
+        }
+      );
+
+      if (response.ok) {
+        setStatus("Message sent successfully ✅");
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        setStatus("Something went wrong ❌");
+      }
+    } catch (error) {
+      setStatus("Network error ❌");
+    }
+
+    setLoading(false);
   };
 
   return (
@@ -41,6 +65,7 @@ function Contact() {
               onChange={handleChange}
               required
             />
+
             <input
               type="email"
               name="email"
@@ -49,6 +74,7 @@ function Contact() {
               onChange={handleChange}
               required
             />
+
             <textarea
               name="message"
               placeholder="Your Message"
@@ -57,7 +83,12 @@ function Contact() {
               onChange={handleChange}
               required
             ></textarea>
-            <button type="submit">Send Message</button>
+
+            <button type="submit">
+              {loading ? "Sending..." : "Send Message"}
+            </button>
+
+            {status && <p className="form-status">{status}</p>}
           </form>
 
           <div className="contact-info">
@@ -74,6 +105,7 @@ function Contact() {
               >
                 GitHub
               </a>
+
               <a
                 href="https://www.linkedin.com/in/subbulakshmi-ganesan"
                 target="_blank"
